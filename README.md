@@ -2,48 +2,29 @@
 
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
 [![Platform: Windows](https://img.shields.io/badge/platform-Windows-0078D6?logo=windows&logoColor=white)](#requirements)
-[![Size: 63.5 KB](https://img.shields.io/badge/size-63.5%20KB-brightgreen)](#zajel-next-to-a-typical-desktop-api-client)
+[![Size: 63.5 KB](https://img.shields.io/badge/size-63.5%20KB-brightgreen)](#requirements)
 [![Release: v1.0.0](https://img.shields.io/badge/release-v1.0.0-orange)](https://github.com/ahmedthebest31/Zajel/releases/latest)
 [![Docs: live](https://img.shields.io/badge/docs-live-brightgreen)](https://ahmedthebest31.github.io/Zajel/)
 
-An ultra-lightweight cURL GUI for Windows. You type the request into plain boxes,
-watch the curl command build itself as you type, send it, and read the response.
-Pure black screen, built for a screen reader.
+A small cURL GUI for Windows. You type the request into plain boxes, the curl command builds itself as you type, you send it and read the response. It is a black screen, built to be used with a screen reader.
 
-The program is about 63.5 KB (65,024 bytes). No external libraries, no runtime to install.
-
-## Zajel next to a typical desktop API client
-
-| | Zajel | A typical desktop API client |
-| --- | --- | --- |
-| Download size | 63.5 KB (65,024 bytes) | 204 MB Windows installer |
-| Memory | 52.5 MB, measured | ~585 MB |
-| Bundled browser engine | no | yes |
-| Runtime to install | no, the .NET Framework is already in Windows | yes, it ships its own |
-| Installer | no, one exe | yes |
-
-Where the numbers come from: 204 MB is the vendor's published Windows installer size for version 12.33.4.
-~585 MB is a published third-party benchmark of that version on an idle Linux desktop. 52.5 MB is what
-Get-Process reported for Zajel on Windows 11 right after launch, with 27.7 MB of private memory: a measurement,
-not an estimate. 63.5 KB (65,024 bytes) is the exe this project builds and ships.
+Download Zajel.exe from the latest release, put it in any folder and run it. There is nothing to install: it uses the curl.exe and the .NET Framework that Windows already has. The exe is about 63.5 KB (65,024 bytes).
 
 ## Requirements
 
 - Windows 10 version 1803 or newer, or Windows 11. Both ship curl.exe in C:\Windows\System32.
-- .NET Framework 4.x, already part of Windows 10 and Windows 11.
-- Nothing else to download.
+- .NET Framework 4.8. Windows 10 1903 or newer and Windows 11 already have it. On 1803 or 1809, install 4.8 from Microsoft first.
 
 ## Running it
 
-1. Unzip into any folder.
-2. Double-click Zajel.exe.
-If the exe is missing, build it as described below.
+1. Download Zajel.exe from the Releases page.
+2. Put it in any folder and double-click it.
 
 ## Building
 
-Two ways, both produce the same Zajel.exe.
+Either way you end up with a Zajel.exe.
 
-First way, nothing to download (the compiler that ships with Windows):
+First way, nothing to download (it uses the compiler that ships with Windows):
 1. Double-click build.bat.
 2. If it prints "Build finished", Zajel.exe is next to the sources.
 
@@ -117,7 +98,7 @@ Help:
 - About, a submenu with two items.
 - About Zajel: a short note that it is an ultra-lightweight cURL GUI, then the line "Zajel v1.0.0 - Created by Ahmed Samy (@ahmedthebest31)" and the repository address https://github.com/ahmedthebest31/Zajel as plain text. It opens nothing and asks nothing.
 - Open GitHub source code: opens https://github.com/ahmedthebest31/Zajel in your default browser.
-- Support / Donate: opens https://www.paypal.com/paypalme/ahmedthebest31 in your default browser. No dialog, no confirmation, and nothing else in the program mentions it. If the browser cannot start, the status line reports it instead of a popup.
+- Support / Donate: opens https://www.paypal.com/paypalme/ahmedthebest31 in your default browser. There is no dialog. If the browser cannot start, the status line reports it.
 
 ## Shortcuts
 
