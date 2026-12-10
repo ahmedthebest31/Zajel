@@ -84,58 +84,88 @@ namespace Zajel
         /// text is bigger than the box. The caret and the scroll position survive the
         /// switch, so it never fights the person typing.
         /// </summary>
-        private static void UpdateScrollBars(TextBox box)
+        // True while a code box is changing its scrollbars, so the resize that
+        // the change causes cannot run the same code again.
+        private bool _adjustingScrollBars;
+
+        private void UpdateScrollBars(TextBox box)
         {
-            if (box == null || box.IsDisposed || !box.IsHandleCreated)
+            if (box == null || box.IsDisposed || !box.IsHandleCreated || _adjustingScrollBars)
             {
                 return;
             }
 
-            int firstLine = SendMessage(box.Handle, EM_GETFIRSTVISIBLELINE, IntPtr.Zero, IntPtr.Zero).ToInt32();
-            int selectionStart = box.SelectionStart;
-            int selectionLength = box.SelectionLength;
+            // Setting ScrollBars throws the box's window away and makes a new one, and
+            // the new window reports its size, which arrives back here. The flag stops
+            // that from piling up inside itself.
+            _adjustingScrollBars = true;
+            try
+            {
+                ScrollBars current = box.ScrollBars;
+                bool verticalShowing = current == ScrollBars.Vertical || current == ScrollBars.Both;
+                bool horizontalShowing = current == ScrollBars.Horizontal || current == ScrollBars.Both;
 
-            bool needsVertical = false;
-            bool needsHorizontal = false;
+                // A scrollbar takes room from the box, so ClientSize already has that
+                // room taken off. Measuring against ClientSize alone makes the answer
+                // depend on the scrollbar that is about to change, and a box whose text
+                // sits close to the edge then flips between two answers for ever,
+                // making a new window each time. Adding the room back makes the answer
+                // depend only on the size the box has to work with.
+                int freeWidth = box.ClientSize.Width +
+                    (verticalShowing ? SystemInformation.VerticalScrollBarWidth : 0);
+                int freeHeight = box.ClientSize.Height +
+                    (horizontalShowing ? SystemInformation.HorizontalScrollBarHeight : 0);
 
-            if (box.TextLength > 0)
-            {
-                int lastTop = box.GetPositionFromCharIndex(box.TextLength - 1).Y;
-                needsVertical = lastTop + box.Font.Height > box.ClientSize.Height;
-                needsHorizontal = LongestLineWidth(box) > box.ClientSize.Width;
-            }
+                int firstLine = SendMessage(box.Handle, EM_GETFIRSTVISIBLELINE, IntPtr.Zero, IntPtr.Zero).ToInt32();
+                int selectionStart = box.SelectionStart;
+                int selectionLength = box.SelectionLength;
 
-            ScrollBars wanted;
-            if (needsVertical && needsHorizontal)
-            {
-                wanted = ScrollBars.Both;
-            }
-            else if (needsVertical)
-            {
-                wanted = ScrollBars.Vertical;
-            }
-            else if (needsHorizontal)
-            {
-                wanted = ScrollBars.Horizontal;
-            }
-            else
-            {
-                wanted = ScrollBars.None;
-            }
+                bool needsVertical = false;
+                bool needsHorizontal = false;
 
-            if (box.ScrollBars == wanted)
-            {
-                return;
+                if (box.TextLength > 0)
+                {
+                    int lastTop = box.GetPositionFromCharIndex(box.TextLength - 1).Y;
+                    needsVertical = lastTop + box.Font.Height > freeHeight;
+                    needsHorizontal = LongestLineWidth(box) > freeWidth;
+                }
+
+                ScrollBars wanted;
+                if (needsVertical && needsHorizontal)
+                {
+                    wanted = ScrollBars.Both;
+                }
+                else if (needsVertical)
+                {
+                    wanted = ScrollBars.Vertical;
+                }
+                else if (needsHorizontal)
+                {
+                    wanted = ScrollBars.Horizontal;
+                }
+                else
+                {
+                    wanted = ScrollBars.None;
+                }
+
+                if (current == wanted)
+                {
+                    return;
+                }
+
+                box.ScrollBars = wanted;
+                box.SelectionStart = selectionStart;
+                box.SelectionLength = selectionLength;
+
+                int nowFirst = SendMessage(box.Handle, EM_GETFIRSTVISIBLELINE, IntPtr.Zero, IntPtr.Zero).ToInt32();
+                if (nowFirst != firstLine)
+                {
+                    SendMessage(box.Handle, EM_LINESCROLL, IntPtr.Zero, new IntPtr(firstLine - nowFirst));
+                }
             }
-
-            box.ScrollBars = wanted;
-            box.SelectionStart = selectionStart;
-            box.SelectionLength = selectionLength;
-
-            int nowFirst = SendMessage(box.Handle, EM_GETFIRSTVISIBLELINE, IntPtr.Zero, IntPtr.Zero).ToInt32();
-            if (nowFirst != firstLine)
+            finally
             {
-                SendMessage(box.Handle, EM_LINESCROLL, IntPtr.Zero, new IntPtr(firstLine - nowFirst));
+                _adjustingScrollBars = false;
             }
         }
 
