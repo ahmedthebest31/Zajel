@@ -1,10 +1,10 @@
 # Zajel 1.0.0
 
-[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
-[![Platform: Windows](https://img.shields.io/badge/platform-Windows-0078D6?logo=windows&logoColor=white)](#requirements)
-[![Size: 63.5 KB](https://img.shields.io/badge/size-63.5%20KB-brightgreen)](#requirements)
-[![Release: v1.0.0](https://img.shields.io/badge/release-v1.0.0-orange)](https://github.com/ahmedthebest31/Zajel/releases/latest)
-[![Docs: live](https://img.shields.io/badge/docs-live-brightgreen)](https://ahmedthebest31.github.io/Zajel/)
+[![license: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
+[![platform: Windows](https://img.shields.io/badge/platform-Windows-0078D6?logo=windows&logoColor=white)](#requirements)
+[![size: 63.5 KB](https://img.shields.io/badge/size-63.5%20KB-brightgreen)](#requirements)
+[![release: v1.0.0](https://img.shields.io/badge/release-v1.0.0-orange)](https://github.com/ahmedthebest31/Zajel/releases/latest)
+[![docs: live](https://img.shields.io/badge/docs-live-brightgreen)](https://ahmedthebest31.github.io/Zajel/)
 
 A small cURL GUI for Windows. You type the request into plain boxes, the curl command builds itself as you type, you send it and read the response. It is a black screen, built to be used with a screen reader.
 
